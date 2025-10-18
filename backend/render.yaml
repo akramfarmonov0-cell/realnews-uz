@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: realnews-api
+    runtime: node
+    region: singapore # Yaqinroq region
+    plan: free # yoki starter ($7/oy)
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false # Render dashboard'dan kiritiladi
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: UNSPLASH_ACCESS_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true # Avtomatik random string
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHANNEL_ID
+        sync: false
+      - key: CORS_ORIGIN
+        value: https://realnews.vercel.app # Vercel URL
+      - key: PORT
+        value: 10000 # Render default porti
